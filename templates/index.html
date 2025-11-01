@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}main page{% endblock %}
+
+{% block content %}
+    <h2>student list</h2>
+    
+    {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>email</th>
+                    <th>course</th>
+                    <th>grade</th>
+                    <th>date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.grade }}</td>
+                    <td>{{ student.date.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-data">no students added yet</p>
+    {% endif %}
+{% endblock %}
